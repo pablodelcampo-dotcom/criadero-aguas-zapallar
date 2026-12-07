@@ -219,35 +219,13 @@ textarea{resize:vertical;min-height:80px;}
     <!-- PANEL -->
     <div id="sec-panel" class="section on">
       <div class="stats-row">
-        <div class="stat-box" onclick="navToFiltro('yegua')"><div class="stat-n">8</div><div class="stat-l">Yeguas</div></div>
-        <div class="stat-box" onclick="navToFiltro('potro')"><div class="stat-n">6</div><div class="stat-l">Potros</div></div>
-        <div class="stat-box" onclick="navTo('crias',document.querySelector('.ntab[onclick*=crias]'))"><div class="stat-n">4</div><div class="stat-l">Crias</div></div>
-        <div class="stat-box" onclick="navToPreniadas()"><div class="stat-n">2</div><div class="stat-l">Prenadas</div></div>
-        <div class="stat-box" onclick="navToFiltro('caballo')"><div class="stat-n">1</div><div class="stat-l">Caballos</div></div>
-      </div>
-      <div class="card">
-        <div class="card-title" style="display:flex;justify-content:space-between;align-items:center">
-          Seguimiento activo
-          <button id="btn-add-seg" onclick="mostrarFormSeg()" style="display:none;font-size:11px;padding:4px 10px;background:var(--verde);color:#fff;border:none;border-radius:6px;cursor:pointer">+ Agregar</button>
-        </div>
-        <div id="form-seg" style="display:none;margin-bottom:10px;padding:10px;background:var(--bg2);border-radius:8px">
-          <label class="form-lbl">Caballo</label>
-          <select id="seg-caballo" style="margin-bottom:6px">
-            <option>Tincada</option><option>Trasnochada</option><option>Cuentista</option><option>Pillastrina</option>
-            <option>Represa</option><option>Rustica</option><option>Protesta</option><option>Chinchilla T.E.</option>
-            <option>Delito</option><option>Avispado</option><option>Veneno</option><option>Don Gustavo</option>
-            <option>Filamento</option><option>Inquieto</option><option>Aletazo II</option>
-            <option>Cuento Loco</option><option>Cuento Falso</option><option>Pironela</option><option>Potranca Cacique</option>
-          </select>
-          <label class="form-lbl">Nota</label>
-          <input type="text" id="seg-nota" placeholder="Ej: prenada de Juncal T.E." style="margin-bottom:6px">
-          <div style="display:flex;gap:6px">
-            <button onclick="agregarSeg()" style="padding:6px 12px;background:var(--verde);color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer">Guardar</button>
-            <button onclick="document.getElementById('form-seg').style.display='none'" style="padding:6px 12px;background:transparent;border:1px solid var(--border);border-radius:6px;font-size:12px;cursor:pointer">Cancelar</button>
-          </div>
-        </div>
-        <div id="seg-lista"></div>
-        <div id="seg-detalle-panel"></div>
+        <div class="stat-box" onclick="navToFiltro('yegua')"><div class="stat-n">13</div><div class="stat-l">Yeguas</div></div>
+        <div class="stat-box" onclick="navToFiltro('potro')"><div class="stat-n">5</div><div class="stat-l">Potros</div></div>
+        <div class="stat-box" onclick="navTo('crias',document.querySelector('.ntab[onclick*=crias]'))"><div class="stat-n">2</div><div class="stat-l">Crias</div></div>
+        <div class="stat-box" onclick="navToFiltro('potrillo')"><div class="stat-n">4</div><div class="stat-l">Potrillos</div></div>
+        <div class="stat-box" onclick="navToFiltro('potranca')"><div class="stat-n">5</div><div class="stat-l">Potrancas</div></div>
+        <div class="stat-box" onclick="navToPreniadas()"><div class="stat-n">12</div><div class="stat-l">Prenadas</div></div>
+        <div class="stat-box" onclick="navToFiltro('caballo')"><div class="stat-n">5</div><div class="stat-l">Caballos</div></div>
       </div>
       <div class="card">
         <div class="card-title">Potros - ranking comercial</div>
@@ -268,6 +246,8 @@ textarea{resize:vertical;min-height:80px;}
         <button class="fbtn on" onclick="filtrar('todos',this)">Todos</button>
         <button class="fbtn" onclick="filtrar('yegua',this)">Yeguas</button>
         <button class="fbtn" onclick="filtrar('potro',this)">Potros</button>
+        <button class="fbtn" onclick="filtrar('potrillo',this)">Potrillos</button>
+        <button class="fbtn" onclick="filtrar('potranca',this)">Potrancas</button>
         <button class="fbtn" onclick="filtrar('cria',this)">Crias</button>
         <button class="fbtn" onclick="filtrar('caballo',this)">Caballos</button>
       </div>
@@ -283,9 +263,13 @@ textarea{resize:vertical;min-height:80px;}
         <table class="tbl">
           <thead><tr><th>Nombre</th><th>Nacimiento</th><th>Padre</th><th>Madre</th><th>Sexo</th></tr></thead>
           <tbody>
-            <tr onclick="showDetalle('cuentoloco','cria-detalle')"><td><b>Cuento Loco</b></td><td>12/11/2025</td><td>Chiloco <span class="badge b-camp">3er Camp. 2025</span></td><td>Pillastrina</td><td><span class="badge b-m">Potrillo</span></td></tr>
-            <tr onclick="showDetalle('cuentofalso','cria-detalle')"><td><b>Cuento Falso</b></td><td>28/12/2025</td><td>Estancado</td><td>Cuentista</td><td><span class="badge b-m">Potrillo</span></td></tr>
-            <tr onclick="showDetalle('pironela','cria-detalle')"><td><b>Pironela</b></td><td>02/10/2025</td><td>Peleco Mono Mono</td><td>Las Vertientes Pirinola</td><td><span class="badge b-f">Potranca</span></td></tr>
+            <tr onclick="showDetalle('potrancaarsenalera','cria-detalle')"><td><b>Potranca Arsenalera</b></td><td>14/11/2026</td><td>Sablazo</td><td>Arsenalera</td><td><span class="badge b-f">Potranca</span></td></tr>
+            <tr onclick="showDetalle('potrancachinchilla','cria-detalle')"><td><b>Potranca Chinchilla</b></td><td>29/11/2026</td><td>Icono</td><td>Chinchilla T.E.</td><td><span class="badge b-f">Potranca</span></td></tr>
+            <tr onclick="showDetalle('potrancapatatun','cria-detalle')"><td><b>Potranca Patatún</b></td><td>09/11/2026</td><td>Bajativo</td><td>Patatún</td><td><span class="badge b-f">Potranca</span></td></tr>
+            <tr onclick="showDetalle('potrillotincada','cria-detalle')"><td><b>Potrillo Tincada</b></td><td>03/10/2026</td><td>Juncal T.E.</td><td>Tincada</td><td><span class="badge b-m">Potrillo</span></td></tr>
+            <tr onclick="showDetalle('cuentoloco','cria-detalle')"><td><b>Potrillo Chiloco</b></td><td>12/11/2025</td><td>Chiloco <span class="badge b-camp">3er Camp. 2025</span></td><td>Pillastrina</td><td><span class="badge b-m">Potrillo</span></td></tr>
+            <tr onclick="showDetalle('cuentofalso','cria-detalle')"><td><b>Potrillo Estancado</b></td><td>28/12/2025</td><td>Estancado</td><td>Cuentista</td><td><span class="badge b-m">Potrillo</span></td></tr>
+            <tr onclick="showDetalle('pironela','cria-detalle')"><td><b>Potranca Mono Mono</b></td><td>02/10/2025</td><td>Peleco Mono Mono</td><td>Las Vertientes Pirinola</td><td><span class="badge b-f">Potranca</span></td></tr>
             <tr onclick="showDetalle('potrancacacique','cria-detalle')"><td><b>Potranca Cacique</b></td><td>~Abril 2024</td><td>Cacique</td><td>Chinchilla T.E.</td><td><span class="badge b-f">Potranca</span></td></tr>
           </tbody>
         </table>
@@ -298,11 +282,41 @@ textarea{resize:vertical;min-height:80px;}
         <table class="tbl">
           <thead><tr><th>Yegua</th><th>Padre</th><th>N Padre</th><th>Cria proyectada</th></tr></thead>
           <tbody>
-            <tr onclick="showCriaProyectada('Tincada','Juncal T.E.','Talento','Desatada','Taco/Que Luna/Rigor/Talavera/Borracho en Dgo./Endemonia','Escandalo/Diablura/Estribillo/Ociosa/Trago Largo/Almendra','Regalon','Tentaita','Remehue/Rezongona/Amanecido/Pegualera/Vivaracho/Remolienda','Estruendo/Tentacion/Esperando/Guinda/El Tacon/Estupenda','prenada-detalle')">
-              <td><b>Tincada</b></td><td>Juncal T.E.</td><td>220187</td><td><span class="badge b-preg">Ver genealogia</span></td>
+                      <tr onclick="showCriaProyectada('Agua Turbia','Bajativo','Capuchino','Desganada','Retoque/Que Chica','Puelche/Ociosa','Juvenal','Mordida T.E.','Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica','Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II','prenada-detalle')">
+              <td><b>Agua Turbia</b></td><td>Bajativo</td><td>-</td><td><span class="badge b-preg">Ver genealogia</span></td>
             </tr>
-            <tr onclick="showCriaProyectada('Chinchilla T.E.','Icono','Satanas','Pregonera','Bellaco/Amargura/Taco/Percala/El Tutito/Talonera','Chacarero/Risuena/Curandero/Tapioca/Relampago/Naranjerita II','El Taita','Chupilca','Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta','Bellaco/Alqueria/Taco/Percala/Rival/Burlesca','prenada-detalle')">
-              <td><b>Chinchilla T.E.</b></td><td>Icono</td><td>236120</td><td><span class="badge b-preg">Ver genealogia</span></td>
+                      <tr onclick="showCriaProyectada('Doña Cote','Equipaje','Plebiscito','Estrella','Chamanto/Mensajera','Estribillo/Odalisca','Remehue','Herejia','Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa','Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya','prenada-detalle')">
+              <td><b>Doña Cote</b></td><td>Equipaje</td><td>-</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+                      <tr onclick="showCriaProyectada('La Música','Escaso','Plebiscito','Bailarina','Chamanto/Mensajera/Pehual/Querendona/Regalado/Nahuelbuta','Esquinazo/Cachada/Estribillo/Talavera II/Bellaco/Secarrona','Naquenveque','Reconquista','Acampao/Traicionera/Baqueano/Eva/Chubasco/Guapaza','Reservado/Cuchi-Cuchi/Estribillo/Vizcacha/Rival/Muneca','prenada-detalle')">
+              <td><b>La Música</b></td><td>Escaso</td><td>215400</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+                      <tr onclick="showCriaProyectada('Protesta','Delito','Fantastico','Justicia','Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita','Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia','Ronaldo','Justiciera','Requinto/Raptora/Arauco/Sorocha/Quillacon/Picardia','Refran/Distinguida/Roto Choro/Maca/Eslabon/Chispa','prenada-detalle')">
+              <td><b>Protesta</b></td><td>Delito</td><td>341411</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Chinchilla T.E.','Delito','Fantastico','Justicia','Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita','Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia','El Taita','Chupilca','Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta','Bellaco/Alqueria/Taco/Percala/Rival/Burlesca','prenada-detalle')">
+              <td><b>Chinchilla T.E.</b></td><td>Delito <span style="font-size:11px;color:var(--text-3)">(arriendo de vientre)</span></td><td>341411</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Chinchilla T.E.','Delito','Fantastico','Justicia','Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita','Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia','El Taita','Chupilca','Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta','Bellaco/Alqueria/Taco/Percala/Rival/Burlesca','prenada-detalle')">
+              <td><b>Chinchilla T.E.</b></td><td>Delito <span style="font-size:11px;color:var(--text-3)">(monta natural)</span></td><td>341411</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Arsenalera','Filamento','Topeando','Pellejuda','Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla','Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda','Augurio','Tarantula','Satanas/Esperada/Bellaco/Amargura/Estribillo/Cachita','Talento/Catarata/Taco/Que Luna/El Cato/Guaraca','prenada-detalle')">
+              <td><b>Arsenalera</b></td><td>Filamento</td><td>312625</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Tincada','Delito','Fantastico','Justicia','Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita','Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia','Regalon','Tentaita','Remehue/Rezongona/Amanecido/Pegualera/Vivaracho/Remolienda','Estruendo/Tentacion/Esperando/Guinda/El Tacon/Estupenda','prenada-detalle')">
+              <td><b>Tincada</b></td><td>Delito</td><td>341411</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Rustica','Filamento','Topeando','Pellejuda','Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla','Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda','Malambo','Rutera','Talento/Mordaza/Taco/Que Luna/Enlitrado II/Melinka','Canteado/Roteria/Esperando/Guinda/Rotoso/Leyenda','prenada-detalle')">
+              <td><b>Rustica</b></td><td>Filamento</td><td>312625</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Patatún','Veneno','Bajativo','Rosquera','Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa','Pretal/Risquera/Esperando/Sauzala/Roto Choro/Ricura','Acero','Distorcion','Escorpion/Ociosa/Estribillo/Lista/Nipan/Clementina','Lamentado/Butaca/Papayero/Esperanza/Despunte/Ingenua','prenada-detalle')">
+              <td><b>Patatún</b></td><td>Veneno</td><td>264671</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+            <tr onclick="showCriaProyectada('Cuentista','Filamento','Topeando','Pellejuda','Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla','Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda','Cuenta Cuentos','Concubina','Malulo/Ladera/Bellaco/Na Juana/Esperando/Norta','Estruendo/Milpa/Escandalo/Argucia/Clandestino/Cuartilla','prenada-detalle')">
+              <td><b>Cuentista</b></td><td>Filamento</td><td>312625</td><td><span class="badge b-preg">Ver genealogia</span></td>
+            </tr>
+                      <tr onclick="showCriaProyectada('Agua Turbia','Veneno','Bajativo','Rosquera','Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa','Pretal/Risquera/Esperando/Sauzala/Roto Choro/Ricura','Juvenal','Mordida T.E.','Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica','Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II','prenada-detalle')">
+              <td><b>Agua Turbia</b></td><td>Veneno</td><td>264671</td><td><span class="badge b-preg">Ver genealogia</span></td>
             </tr>
           </tbody>
         </table>
@@ -315,11 +329,13 @@ textarea{resize:vertical;min-height:80px;}
         <table class="tbl">
           <thead><tr><th>Padre externo</th><th>N</th><th>Criadero</th><th>Yegua</th><th>Resultado</th></tr></thead>
           <tbody>
-            <tr onclick="showDetalle('chiloco','ext-detalle')"><td><b>Chiloco</b></td><td>227394</td><td>Agua de los Campos</td><td>Pillastrina</td><td><span class="badge b-cria">Cuento Loco</span></td></tr>
-            <tr onclick="showDetalle('estancado','ext-detalle')"><td><b>Estancado</b></td><td>283675</td><td>Casas del Colorado</td><td>Cuentista</td><td><span class="badge b-cria">Cuento Falso</span></td></tr>
+            <tr onclick="showDetalle('chiloco','ext-detalle')"><td><b>Chiloco</b></td><td>227394</td><td>Agua de los Campos</td><td>Pillastrina</td><td><span class="badge b-cria">Potrillo Chiloco</span></td></tr>
+            <tr onclick="showDetalle('estancado','ext-detalle')"><td><b>Estancado</b></td><td>283675</td><td>Casas del Colmito</td><td>Cuentista</td><td><span class="badge b-cria">Potrillo Estancado</span></td></tr>
             <tr onclick="showDetalle('cacique','ext-detalle')"><td><b>Cacique</b></td><td>189777</td><td>Palmas de Peniaflor</td><td>Chinchilla T.E.</td><td><span class="badge b-cria">Potranca 2024</span></td></tr>
-            <tr onclick="showDetalle('icono','ext-detalle')"><td><b>Icono</b></td><td>236120</td><td>Santa Barbara</td><td>Chinchilla T.E.</td><td><span class="badge b-preg">Prenada</span></td></tr>
-            <tr onclick="showDetalle('juncalte','ext-detalle')"><td><b>Juncal T.E.</b></td><td>220187</td><td>Santa Isabel</td><td>Tincada</td><td><span class="badge b-preg">Prenada</span></td></tr>
+            <tr onclick="showDetalle('icono','ext-detalle')"><td><b>Icono</b></td><td>236120</td><td>Santa Barbara</td><td>Chinchilla T.E.</td><td><span class="badge b-cria">Potranca 2026</span></td></tr>
+            <tr onclick="showDetalle('juncalte','ext-detalle')"><td><b>Juncal T.E.</b></td><td>220187</td><td>Santa Isabel</td><td>Tincada</td><td><span class="badge b-cria">Potrillo 2026</span></td></tr>
+            <tr onclick="showDetalle('escaso','ext-detalle')"><td><b>Escaso</b></td><td>215400</td><td>Claro de Luna</td><td>La Música</td><td><span class="badge b-preg">Prenada</span></td></tr>
+            <tr onclick="showDetalle('sablazo','ext-detalle')"><td><b>Sablazo</b></td><td>147583</td><td>Maquena</td><td>Arsenalera</td><td><span class="badge b-cria">Potranca 2026</span></td></tr>
           </tbody>
         </table>
         </div>
@@ -340,7 +356,7 @@ textarea{resize:vertical;min-height:80px;}
               <option value="Veneno|Bajativo|Rosquera|Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa|Pretal/Risquera/Esperando/Sauzala/Roto Choro/Ricura">Veneno (#3)</option>
               <option value="Don Gustavo|Caballero|Cachetada|Contulmo/Minga/Atento/Costurera/Taconeo/Maiga|Guindao/Palometa/Esperando/Guinda/Malulo/Gabarra">Don Gustavo (#4)</option>
               <option value="Filamento|Topeando|Pellejuda|Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla|Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda">Filamento (#5)</option>
-              <option value="Aletazo II|Bajativo|Cortita|Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa|Malulo/Cucha Linda/Bellaco/Na Juana/Canteado/Dona Cucha">Aletazo II (#6)</option>
+              <option value="Lapidario|Romancero|Abanderada|Regalon/Romantica/Remehue/Rezongona/Renegado/Es Rosa|Acertijo/Presumida/Canteado/Na Juana/Campero/Estrambotica">Lapidario</option>
             </select>
           </div>
           <div class="form-group">
@@ -354,8 +370,13 @@ textarea{resize:vertical;min-height:80px;}
               <option value="Rustica|Malambo|Rutera|Talento/Mordaza/Taco/Que Luna/Enlitrado II/Melinka|Canteado/Roteria/Esperando/Guinda/Rotoso/Leyenda">Rustica</option>
               <option value="Protesta|Ronaldo|Justiciera|Requinto/Raptora/Arauco/Sorocha/Quillacon/Picardia|Refran/Distinguida/Roto Choro/Maca/Eslabon/Chispa">Protesta</option>
               <option value="Chinchilla|El Taita|Chupilca|Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta|Bellaco/Alqueria/Taco/Percala/Rival/Burlesca">Chinchilla T.E.</option>
-              <option value="Pironela|Peleco Mono Mono|Las Vertientes Pirinola|Requinto/Estupenda/Arauco/Sorocha/Estribillo/Barbara|Piropero/Tormenta/El Taita/Sinfonia/Putifar/Piropera">Pironela</option>
+              <option value="Potranca Mono Mono|Peleco Mono Mono|Las Vertientes Pirinola|Requinto/Estupenda/Arauco/Sorocha/Estribillo/Barbara|Piropero/Tormenta/El Taita/Sinfonia/Putifar/Piropera">Potranca Mono Mono</option>
               <option value="Potranca Cacique|Cacique|Chinchilla|Espejo/Catalina/Estribillo/Alborada/Rico Raco/Camarera|El Taita/Chupilca/Rotoso/Tranquera/Bellaco/Alqueria">Potranca Cacique</option>
+              <option value="Patatún|Acero|Distorcion|Escorpion/Ociosa/Estribillo/Lista/Nipan/Clementina|Lamentado/Butaca/Papayero/Esperanza/Despunte/Ingenua">Patatún</option>
+              <option value="Agua Turbia|Juvenal|Mordida T.E.|Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica|Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II">Agua Turbia</option>
+              <option value="Doña Cote|Remehue|Herejia|Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa|Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya">Doña Cote</option>
+              <option value="Arsenalera|Augurio|Tarantula|Satanas/Esperada/Bellaco/Amargura/Estribillo/Cachita|Talento/Catarata/Taco/Que Luna/El Cato/Guaraca">Arsenalera</option>
+              <option value="La Música|Naquenveque|Reconquista|Acampao/Traicionera/Baqueano/Eva/Chubasco/Guapaza|Reservado/Cuchi-Cuchi/Estribillo/Vizcacha/Rival/Muneca">La Música</option>
             </select>
           </div>
         </div>
@@ -396,9 +417,10 @@ textarea{resize:vertical;min-height:80px;}
               <select id="reg-cab">
                 <option>Tincada</option><option>Trasnochada</option><option>Cuentista</option><option>Pillastrina</option>
                 <option>Represa</option><option>Rustica</option><option>Protesta</option><option>Chinchilla T.E.</option>
+            <option>Patatún</option><option>Agua Turbia</option><option>La Música</option><option>Doña Cote</option><option>Arsenalera</option>
                 <option>Delito</option><option>Avispado</option><option>Veneno</option><option>Don Gustavo</option>
-                <option>Filamento</option><option>Inquieto</option><option>Aletazo II</option>
-                <option>Cuento Loco</option><option>Cuento Falso</option><option>Pironela</option><option>Potranca Cacique</option>
+                <option>Filamento</option><option>Lapidario</option><option>Inquieto</option><option>Aletazo II</option><option>Bataclán</option><option>Altanero</option><option>Buen Socio</option><option>Fanfarrón</option><option>Potrillo Tay Mal</option><option>Potrillo Tincada</option>
+                <option>Potrillo Chiloco</option><option>Potrillo Estancado</option><option>Potranca Mono Mono</option><option>Potranca Cacique</option><option>Potranca Patatún</option><option>Potranca Chinchilla</option><option>Potranca Arsenalera</option>
               </select>
             </div>
             <div class="form-group"><label class="form-lbl">Tipo</label>
@@ -491,28 +513,45 @@ var FOTOS_CABALLOS = {
 var CABALLOS = [
   {id:"tincada",nombre:"Tincada",n:"265319",criadero:"Los Maquis",fn:"23/10/2016",sexo:"f",padre:"Regalon",madre:"Tentaita",ap:"Remehue/Rezongona/Amanecido/Pegualera/Vivaracho/Remolienda",am:"Estruendo/Tentacion/Esperando/Guinda/El Tacon/Estupenda",rol:"yegua",extra:"preg"},
   {id:"trasnochada",nombre:"Trasnochada",n:"269368",criadero:"Santa Clara de Huintil",fn:"20/12/2015",sexo:"f",padre:"Festival",madre:"Incauta",ap:"Escritor/Bramera/Estribillo/Sombra/Brillazon/Pistolera",am:"Incauto/Bienvenida/Intruso/Mentirosa/Vamos Viendo/Ona Tere",rol:"yegua",extra:""},
-  {id:"cuentista",nombre:"Cuentista",n:"325214",criadero:"Dona Angeles",fn:"24/09/2021",sexo:"f",padre:"Cuenta Cuentos",madre:"Concubina",ap:"Malulo/Ladera/Bellaco/Na Juana/Esperando/Norta",am:"Estruendo/Milpa/Escandalo/Argucia/Clandestino/Cuartilla",rol:"yegua",extra:"cria"},
-  {id:"pillastrina",nombre:"Pillastrina",n:"295367",criadero:"Agua de los Campos",fn:"28/12/2020",sexo:"f",padre:"Cuenta Cuentos",madre:"Pellejuda",ap:"Malulo/Ladera/Bellaco/Na Juana/Esperando/Norta",am:"Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda",rol:"yegua",extra:"cria"},
+  {id:"cuentista",nombre:"Cuentista",n:"325214",criadero:"Dona Angeles",fn:"24/09/2021",sexo:"f",padre:"Cuenta Cuentos",madre:"Concubina",ap:"Malulo/Ladera/Bellaco/Na Juana/Esperando/Norta",am:"Estruendo/Milpa/Escandalo/Argucia/Clandestino/Cuartilla",rol:"yegua",extra:"preg"},
+  {id:"pillastrina",nombre:"Pillastrina",n:"295367",criadero:"Agua de los Campos",fn:"28/12/2020",sexo:"f",padre:"Cuenta Cuentos",madre:"Pellejuda",ap:"Malulo/Ladera/Bellaco/Na Juana/Esperando/Norta",am:"Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda",rol:"yegua",extra:""},
   {id:"represa",nombre:"Represa",n:"244629",criadero:"Grosella",fn:"26/01/2014",sexo:"f",padre:"Afecto",madre:"Lamparita",ap:"Plebiscito/Guadalupe/Chamanto/Mensajera/Escandalo/Vengadora",am:"Charango/Bamba/Chamullo/Pitica/Estacon/Sonadora",rol:"yegua",extra:""},
-  {id:"rustica",nombre:"Rustica",n:"295365",criadero:"Agua de los Campos",fn:"19/10/2020",sexo:"f",padre:"Malambo",madre:"Rutera",ap:"Talento/Mordaza/Taco/Que Luna/Enlitrado II/Melinka",am:"Canteado/Roteria/Esperando/Guinda/Rotoso/Leyenda",rol:"yegua",extra:""},
-  {id:"protesta",nombre:"Protesta",n:"285773",criadero:"Las Terrazas",fn:"2019",sexo:"f",padre:"Ronaldo",madre:"Justiciera",ap:"Requinto/Raptora/Arauco/Sorocha/Quillacon/Picardia",am:"Refran/Distinguida/Roto Choro/Maca/Eslabon/Chispa",rol:"yegua",extra:""},
+  {id:"rustica",nombre:"Rustica",n:"295365",criadero:"Agua de los Campos",fn:"19/10/2020",sexo:"f",padre:"Malambo",madre:"Rutera",ap:"Talento/Mordaza/Taco/Que Luna/Enlitrado II/Melinka",am:"Canteado/Roteria/Esperando/Guinda/Rotoso/Leyenda",rol:"yegua",extra:"preg"},
+  {id:"protesta",nombre:"Protesta",n:"285773",criadero:"Las Terrazas",fn:"2019",sexo:"f",padre:"Ronaldo",madre:"Justiciera",ap:"Requinto/Raptora/Arauco/Sorocha/Quillacon/Picardia",am:"Refran/Distinguida/Roto Choro/Maca/Eslabon/Chispa",rol:"yegua",extra:"preg"},
   {id:"chinchilla",nombre:"Chinchilla T.E.",n:"213944",criadero:"Santa Elba",fn:"2010",sexo:"f",padre:"El Taita",madre:"Chupilca",ap:"Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta",am:"Bellaco/Alqueria/Taco/Percala/Rival/Burlesca",rol:"yegua",extra:"preg"},
+  {id:"patatun",nombre:"Patatún",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Acero",madre:"Distorcion",ap:"Escorpion/Ociosa/Estribillo/Lista/Nipan/Clementina",am:"Lamentado/Butaca/Papayero/Esperanza/Despunte/Ingenua",rol:"yegua",extra:"preg"},
+  {id:"aguaturbia",nombre:"Agua Turbia",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Juvenal",madre:"Mordida T.E.",ap:"Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica",am:"Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II",rol:"yegua",extra:"preg"},
+  {id:"lamusica",nombre:"La Música",n:"202394",criadero:"Santo Tomas",fn:"10/12/2007",sexo:"f",padre:"Naquenveque",madre:"Reconquista",ap:"Acampao/Traicionera/Baqueano/Eva/Chubasco/Guapaza",am:"Reservado/Cuchi-Cuchi/Estribillo/Vizcacha/Rival/Muneca",rol:"yegua",extra:"preg"},
+  {id:"donacote",nombre:"Doña Cote",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Remehue",madre:"Herejia",ap:"Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa",am:"Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya",rol:"yegua",extra:"preg"},
+  {id:"arsenalera",nombre:"Arsenalera",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Augurio",madre:"Tarantula",ap:"Satanas/Esperada/Bellaco/Amargura/Estribillo/Cachita",am:"Talento/Catarata/Taco/Que Luna/El Cato/Guaraca",rol:"yegua",extra:"preg"},
   {id:"delito",nombre:"Delito",n:"341411",criadero:"-",fn:"11/11/2023",sexo:"m",padre:"Fantastico",madre:"Justicia",ap:"Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita",am:"Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia",rol:"potro",rango:1,extra:""},
-  {id:"avispado",nombre:"Avispado",n:"En tramite",criadero:"Casas del Parque",fn:"03/11/2024",sexo:"m",padre:"Firpo",madre:"Pascuala",ap:"Requinto/Coqueta/Arauco/Sorocha/Escandalo/Que Luna",am:"Carpincho/Replica/Plebiscito/Juliana/Rangoso/Directora",rol:"potro",rango:2,extra:""},
+  {id:"avispado",nombre:"Avispado",n:"En tramite",criadero:"Casas del Parque",fn:"03/11/2024",sexo:"m",padre:"Firpo",madre:"Pascuala",ap:"Requinto/Coqueta/Arauco/Sorocha/Escandalo/Que Luna",am:"Carpincho/Replica/Plebiscito/Juliana/Rangoso/Directora",rol:"potrillo",rango:2,extra:""},
   {id:"veneno",nombre:"Veneno",n:"264671",criadero:"Las Callanas",fn:"11/09/2015",sexo:"m",padre:"Bajativo",madre:"Rosquera",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Pretal/Risquera/Esperando/Sauzala/Roto Choro/Ricura",rol:"potro",rango:3,extra:""},
   {id:"dongustavo",nombre:"Don Gustavo",n:"334579",criadero:"Las Callanas",fn:"18/08/2020",sexo:"m",padre:"Caballero",madre:"Cachetada",ap:"Contulmo/Minga/Atento/Costurera/Taconeo/Maiga",am:"Guindao/Palometa/Esperando/Guinda/Malulo/Gabarra",rol:"potro",rango:4,extra:""},
   {id:"filamento",nombre:"Filamento",n:"312625",criadero:"Agua de los Campos",fn:"26/12/2022",sexo:"m",padre:"Topeando",madre:"Pellejuda",ap:"Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla",am:"Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda",rol:"potro",rango:5,extra:""},
-  {id:"inquieto",nombre:"Inquieto",n:"241280",criadero:"Los Gomeros",fn:"10/11/2013",sexo:"m",padre:"Curioso",madre:"Gotita",ap:"Fogoso/Puntilla/Rio Negro/Barricada/Escandalo/Deidamia",am:"Capuchino/La Secretada/Retoque/Que Chica/Chamanto/Endemonia",rol:"norep",extra:"cast"},
-  {id:"aletazo",nombre:"Aletazo II",n:"293176",criadero:"Las Callanas",fn:"2016",sexo:"m",padre:"Bajativo",madre:"Cortita",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Malulo/Cucha Linda/Bellaco/Na Juana/Canteado/Dona Cucha",rol:"potro",extra:""},
-  {id:"cuentoloco",nombre:"Cuento Loco",n:"-",criadero:"Aguas de Zapallar",fn:"12/11/2025",sexo:"m",padre:"Chiloco",madre:"Pillastrina",ap:"Estruendo/Pirateada/Esperando/Guinda/Malulo/Marinera",am:"Cuenta Cuentos/Pellejuda/Malulo/Ladera/Chamullo/Negrita",rol:"cria",extra:""},
-  {id:"cuentofalso",nombre:"Cuento Falso",n:"-",criadero:"Aguas de Zapallar",fn:"28/12/2025",sexo:"m",padre:"Estancado",madre:"Cuentista",ap:"Estafado/Tanda/Estandarte/Totora/Tandeo/Revestida",am:"Cuenta Cuentos/Concubina/Malulo/Ladera/Estruendo/Milpa",rol:"cria",extra:""},
-  {id:"pironela",nombre:"Pironela",n:"-",criadero:"Aguas de Zapallar",fn:"02/10/2025",sexo:"f",padre:"Peleco Mono Mono",madre:"Las Vertientes Pirinola",ap:"Requinto/Estupenda/Arauco/Sorocha/Estribillo/Barbara",am:"Piropero/Tormenta/Putifar/Piropera/El Taita/Sinfonia",rol:"cria",extra:""},
-  {id:"potrancacacique",nombre:"Potranca Cacique",n:"-",criadero:"Aguas de Zapallar",fn:"~Abril 2024",sexo:"f",padre:"Cacique",madre:"Chinchilla T.E.",ap:"Espejo/Catalina/Estribillo/Alborada/Rico Raco/Camarera",am:"El Taita/Chupilca/Rotoso/Tranquera/Bellaco/Alqueria",rol:"cria",extra:""},
+  {id:"lapidario",nombre:"Lapidario",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Romancero",madre:"Abanderada",ap:"Regalon/Romantica/Remehue/Rezongona/Renegado/Es Rosa",am:"Acertijo/Presumida/Canteado/Na Juana/Campero/Estrambotica",rol:"potro",extra:""},
+  {id:"inquieto",nombre:"Inquieto",n:"241280",criadero:"Los Gomeros",fn:"10/11/2013",sexo:"m",padre:"Curioso",madre:"Gotita",ap:"Fogoso/Puntilla/Rio Negro/Barricada/Escandalo/Deidamia",am:"Capuchino/La Secretada/Retoque/Que Chica/Chamanto/Endemonia",rol:"norep",extra:""},
+  {id:"aletazo",nombre:"Aletazo II",n:"293176",criadero:"Las Callanas",fn:"2016",sexo:"m",padre:"Bajativo",madre:"Cortita",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Malulo/Cucha Linda/Bellaco/Na Juana/Canteado/Dona Cucha",rol:"norep",extra:""},
+  {id:"bataclan",nombre:"Bataclán",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Operao",madre:"Osornina",ap:"Custodio/Espiguera/Escrupuloso/Camarera/Despunte/Espiga",am:"Lamento/Cantinita/Lamentado/Manoni/Oficial/Tomaita",rol:"norep",extra:""},
+  {id:"altanero",nombre:"Altanero",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Malulo",madre:"Candelilla",ap:"Bellaco/Na Juana/Taco/Percala/Imperio/Norta",am:"Albertio/Cantinera/Esperando/Guinda/Cantinero/Tramposa",rol:"norep",extra:""},
+  {id:"buensocio",nombre:"Buen Socio",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Maquena Estruendo",madre:"Dona Cucha",ap:"Esperando/Guinda/Estribillo/Empenosa/Choclo/Hechicera",am:"Lamentado/Promocion/Papayero/Esperanza/Huinca/Ausencia",rol:"norep",extra:""},
+  {id:"fanfarron",nombre:"Fanfarrón",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Fantoche",madre:"Protesta",ap:"Camarero/Sonadora/Custodio/Simpatia/Clandestino/Encantadora",am:"Ronaldo/Justiciera/Requinto/Raptora/Refran/Distinguida",rol:"potrillo",extra:""},
+  {id:"potrillotaymal",nombre:"Potrillo Tay Mal",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Tay Mal",madre:"Vieja Acampa",ap:"Talento/Borra II/Taco/Que Luna/Esquinazo/Borra",am:"Campero/Llovizna/Esquinazo/Carioca/Embustero/Lluvia",rol:"potrillo",extra:""},
+  {id:"potrillotincada",nombre:"Potrillo Tincada",n:"-",criadero:"Aguas de Zapallar",fn:"03/10/2026",sexo:"m",padre:"Juncal T.E.",madre:"Tincada",ap:"Talento/Desatada/Taco/Que Luna/Escandalo/Diablura",am:"Regalon/Tentaita/Remehue/Rezongona/Maquena Estruendo/Tentacion",rol:"potrillo",extra:""},
+  {id:"cuentoloco",nombre:"Potrillo Chiloco",n:"-",criadero:"Aguas de Zapallar",fn:"12/11/2025",sexo:"m",padre:"Chiloco",madre:"Pillastrina",ap:"Estruendo/Pirateada/Esperando/Guinda/Malulo/Marinera",am:"Cuenta Cuentos/Pellejuda/Malulo/Ladera/Chamullo/Negrita",rol:"cria",extra:""},
+  {id:"cuentofalso",nombre:"Potrillo Estancado",n:"-",criadero:"Aguas de Zapallar",fn:"28/12/2025",sexo:"m",padre:"Estancado",madre:"Cuentista",ap:"Estafado/Tanda/Estandarte/Totora/Tandeo/Revestida",am:"Cuenta Cuentos/Concubina/Malulo/Ladera/Estruendo/Milpa",rol:"cria",extra:""},
+  {id:"pironela",nombre:"Potranca Mono Mono",n:"-",criadero:"Aguas de Zapallar",fn:"02/10/2025",sexo:"f",padre:"Peleco Mono Mono",madre:"Las Vertientes Pirinola",ap:"Requinto/Estupenda/Arauco/Sorocha/Estribillo/Barbara",am:"Piropero/Tormenta/Putifar/Piropera/El Taita/Sinfonia",rol:"potranca",extra:""},
+  {id:"potrancacacique",nombre:"Potranca Cacique",n:"-",criadero:"Aguas de Zapallar",fn:"~Abril 2024",sexo:"f",padre:"Cacique",madre:"Chinchilla T.E.",ap:"Espejo/Catalina/Estribillo/Alborada/Rico Raco/Camarera",am:"El Taita/Chupilca/Rotoso/Tranquera/Bellaco/Alqueria",rol:"potranca",extra:""},
+  {id:"potrancapatatun",nombre:"Potranca Patatún",n:"-",criadero:"Aguas de Zapallar",fn:"09/11/2026",sexo:"f",padre:"Bajativo",madre:"Patatún",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Acero/Distorcion/Escorpion/Ociosa/Lamentado/Butaca",rol:"potranca",extra:""},
+  {id:"potrancachinchilla",nombre:"Potranca Chinchilla",n:"-",criadero:"Aguas de Zapallar",fn:"29/11/2026",sexo:"f",padre:"Icono",madre:"Chinchilla T.E.",ap:"Satanas/Pregonera/Bellaco/Amargura/Chacarero/Risuena",am:"El Taita/Chupilca/Rotoso/Tranquera/Bellaco/Alqueria",rol:"potranca",extra:""},
+  {id:"potrancaarsenalera",nombre:"Potranca Arsenalera",n:"-",criadero:"Aguas de Zapallar",fn:"14/11/2026",sexo:"f",padre:"Sablazo",madre:"Arsenalera",ap:"Esperando/Guinda/Estribillo/Empenosa/Choclo/Hechicera",am:"Augurio/Tarantula/Satanas/Esperada/Talento/Catarata",rol:"potranca",extra:""},
   {id:"chiloco",nombre:"Chiloco",n:"227394",criadero:"Agua de los Campos",fn:"2011",sexo:"m",padre:"Estruendo",madre:"Pirateada",ap:"Esperando/Guinda/Estribillo/Empenosa/Choclo/Hechicera",am:"Malulo/Marinera/Bellaco/Na Juana/Esperando/Mordaza",rol:"externo",extra:""},
-  {id:"estancado",nombre:"Estancado",n:"283675",criadero:"Casas del Colorado",fn:"2018",sexo:"m",padre:"Estafado",madre:"Tanda",ap:"Estandarte/Totora/Estribillo/Guadaba/Abalorio/Carinosa",am:"Tandeo/Revestida/Refran/Talavera/Reservado/Tapilla",rol:"externo",extra:""},
+  {id:"estancado",nombre:"Estancado",n:"283675",criadero:"Casas del Colmito",fn:"2018",sexo:"m",padre:"Estafado",madre:"Tanda",ap:"Estandarte/Totora/Estribillo/Guadaba/Abalorio/Carinosa",am:"Tandeo/Revestida/Refran/Talavera/Reservado/Tapilla",rol:"externo",extra:""},
   {id:"cacique",nombre:"Cacique",n:"189777",criadero:"Palmas de Peniaflor",fn:"2006",sexo:"m",padre:"Espejo",madre:"Catalina",ap:"Estribillo/Alborada/Estribo/Reserva/Nidal/Enojadita",am:"Rico Raco/Camarera/Borracho en Dgo./Racha/Roncador/Camarilla",rol:"externo",extra:""},
   {id:"icono",nombre:"Icono",n:"236120",criadero:"Santa Barbara",fn:"2012",sexo:"m",padre:"Satanas",madre:"Pregonera",ap:"Bellaco/Amargura/Taco/Percala/El Tutito/Talonera",am:"Chacarero/Risuena/Curandero/Tapioca/Relampago/Naranjerita II",rol:"externo",extra:""},
-  {id:"juncalte",nombre:"Juncal T.E.",n:"220187",criadero:"Santa Isabel",fn:"2008",sexo:"m",padre:"Talento",madre:"Desatada",ap:"Taco/Que Luna/Rigor/Talavera/Borracho en Dgo./Endemonia",am:"Escandalo/Diablura/Estribillo/Ociosa/Trago Largo/Almendra",rol:"externo",extra:""}
+  {id:"juncalte",nombre:"Juncal T.E.",n:"220187",criadero:"Santa Isabel",fn:"2008",sexo:"m",padre:"Talento",madre:"Desatada",ap:"Taco/Que Luna/Rigor/Talavera/Borracho en Dgo./Endemonia",am:"Escandalo/Diablura/Estribillo/Ociosa/Trago Largo/Almendra",rol:"externo",extra:""},
+  {id:"escaso",nombre:"Escaso",n:"215400",criadero:"Claro de Luna",fn:"2010",sexo:"m",padre:"Plebiscito",madre:"Bailarina",ap:"Chamanto/Mensajera/Pehual/Querendona/Regalado/Nahuelbuta",am:"Esquinazo/Cachada/Estribillo/Talavera II/Bellaco/Secarrona",rol:"externo",extra:""},
+  {id:"sablazo",nombre:"Sablazo",n:"147583",criadero:"Maquena",fn:"1997",sexo:"m",padre:"Esperando",madre:"Guinda",ap:"Estribillo/Empenosa/Estribo/Reserva/Nipan/Afanosa",am:"Choclo/Hechicera/Tranquilito/Chuchoquera/Hechizo/Avellana",rol:"externo",extra:""}
 ];
 
 // ===== SEGURIDAD =====
@@ -711,7 +750,7 @@ function showDetalle(id, panelId) {
       if (CABALLOS[ci2].id === id) { c = CABALLOS[ci2]; break; }
     }
     if (!c) return;
-    var avCls = c.sexo === "f" ? "av-f" : c.rol === "cria" ? "av-c" : c.rol === "externo" ? "av-e" : "av-m";
+    var avCls = c.sexo === "f" ? "av-f" : (c.rol === "cria" || c.rol === "potrillo") ? "av-c" : c.rol === "externo" ? "av-e" : "av-m";
     var panel = document.getElementById(panelId);
     if (!panel) return;
 
@@ -805,8 +844,9 @@ function badgesHtml(c) {
   if (c.rol === "potro" && c.rango) b += '<span class="badge b-sem">#' + c.rango + ' Potro</span>';
   if (c.rol === "potro" && !c.rango) b += '<span class="badge b-sem">Potro</span>';
   if (c.rol === "yegua" && c.extra === "preg") b += '<span class="badge b-preg">Prenada</span>';
-  if (c.rol === "yegua" && c.extra === "cria") b += '<span class="badge b-cria">Con cria 2025</span>';
   if (c.rol === "cria") b += '<span class="badge b-cria">Cria criadero</span>';
+  if (c.rol === "potrillo") b += '<span class="badge b-cria">Potrillo</span>';
+  if (c.rol === "potranca") b += '<span class="badge b-cria">Potranca</span>';
   if (c.rol === "externo") b += '<span class="badge b-ext">Padre externo</span>';
   if (c.extra === "cast") b += '<span class="badge b-cast">Castrado</span>';
   if (c.rol === "norep" && !c.extra) b += '<span class="badge b-norep">Caballo</span>';
@@ -818,7 +858,7 @@ function renderGrid(lista) {
   var g = document.getElementById("hgrid");
   if (!g) return;
   g.innerHTML = lista.map(function(c) {
-    var avCls = c.sexo === "f" ? "av-f" : c.rol === "cria" ? "av-c" : c.rol === "externo" ? "av-e" : "av-m";
+    var avCls = c.sexo === "f" ? "av-f" : (c.rol === "cria" || c.rol === "potrillo") ? "av-c" : c.rol === "externo" ? "av-e" : "av-m";
     return '<div class="hcard" data-id="' + c.id + '">' +
       '<div class="av ' + avCls + '">' + c.nombre.substring(0,2).toUpperCase() + '</div>' +
       '<div class="hcard-name">' + c.nombre + '</div>' +
@@ -843,6 +883,8 @@ function filtrar(tipo, btn) {
     yegua: CABALLOS.filter(function(c){return c.rol === "yegua";}),
     potro: CABALLOS.filter(function(c){return c.rol === "potro";}),
     cria: CABALLOS.filter(function(c){return c.rol === "cria";}),
+    potrillo: CABALLOS.filter(function(c){return c.rol === "potrillo";}),
+    potranca: CABALLOS.filter(function(c){return c.rol === "potranca";}),
     norep: CABALLOS.filter(function(c){return c.rol === "norep";}),
     caballo: CABALLOS.filter(function(c){return c.rol === "norep";})
   };
@@ -887,26 +929,46 @@ function stab(id, btn) {
 
 // ===== SEGUIMIENTO =====
 var SEG_DEFAULT = [
-  {cab:"Tincada",nota:"Prenada de Juncal T.E. - Parto estimado 2026",tipo:"preg"},
-  {cab:"Chinchilla T.E.",nota:"Prenada de Icono - Parto estimado 2026",tipo:"preg"},
-  {cab:"Cuento Loco",nota:"Potrillo 12/11/2025 - Padre: Chiloco (3er Campeon Chile 2025)",tipo:"cria"},
-  {cab:"Cuento Falso",nota:"Potrillo 28/12/2025 - Padre: Estancado",tipo:"cria"},
-  {cab:"Pironela",nota:"Potranca 02/10/2025 - Padre: Peleco Mono Mono",tipo:"cria"},
+  {cab:"Potrillo Tincada",nota:"Potrillo 03/10/2026 - Padre: Juncal T.E. - Madre: Tincada",tipo:"cria"},
+  {cab:"Potranca Patatún",nota:"Potranca 09/11/2026 - Padre: Bajativo - Madre: Patatún",tipo:"cria"},
+  {cab:"Potranca Arsenalera",nota:"Potranca 14/11/2026 - Padre: Sablazo - Madre: Arsenalera",tipo:"cria"},
+  {cab:"Potranca Chinchilla",nota:"Potranca 29/11/2026 - Padre: Icono - Madre: Chinchilla T.E.",tipo:"cria"},
+  {cab:"Agua Turbia",nota:"Prenada de Bajativo",tipo:"preg"},
+  {cab:"Doña Cote",nota:"Prenada de Equipaje",tipo:"preg"},
+  {cab:"La Música",nota:"Prenada de Escaso",tipo:"preg"},
+  {cab:"Potrillo Chiloco",nota:"Potrillo 12/11/2025 - Padre: Chiloco (3er Campeon Chile 2025)",tipo:"cria"},
+  {cab:"Potrillo Estancado",nota:"Potrillo 28/12/2025 - Padre: Estancado",tipo:"cria"},
+  {cab:"Potranca Mono Mono",nota:"Potranca 02/10/2025 - Padre: Peleco Mono Mono",tipo:"cria"},
   {cab:"Potranca Cacique",nota:"Potranca ~Abril 2024 - Padre: Cacique - Madre: Chinchilla T.E.",tipo:"cria"},
   {cab:"Avispado",nota:"N de registro en tramite - Seguimiento Biogenes pendiente",tipo:"warn"}
 ];
 
 function cargarSeg() {
+  var VIEJOS = ["Tincada|Prenada de Juncal T.E. - Parto estimado 2026", "Chinchilla T.E.|Prenada de Icono - Parto estimado 2026", "Cuento Loco|Potrillo 12/11/2025 - Padre: Chiloco (3er Campeon Chile 2025)", "Cuento Falso|Potrillo 28/12/2025 - Padre: Estancado", "Pironela|Potranca 02/10/2025 - Padre: Peleco Mono Mono", "Potranca Cacique|Potranca ~Abril 2024 - Padre: Cacique - Madre: Chinchilla T.E.", "Avispado|N de registro en tramite - Seguimiento Biogenes pendiente"];
+  var RENOMBRE = {"Pironela":"Potranca Mono Mono","Cuento Loco":"Potrillo Chiloco","Cuento Falso":"Potrillo Estancado"};
+  try {
+    var saved2 = localStorage.getItem("azSeg2");
+    if (saved2) {
+      var p2 = JSON.parse(saved2);
+      if (Array.isArray(p2)) return p2;
+    }
+  } catch(e) {}
+  var lista = SEG_DEFAULT.slice();
   try {
     var saved = localStorage.getItem("azSeg");
     if (saved) {
       var parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed)) {
+        parsed.forEach(function(it) {
+          if (!it || VIEJOS.indexOf(it.cab + "|" + it.nota) > -1) return;
+          if (RENOMBRE[it.cab]) it.cab = RENOMBRE[it.cab];
+          lista.push(it);
+        });
+      }
     }
   } catch(e) {}
-  var defaults = SEG_DEFAULT.slice();
-  localStorage.setItem("azSeg", JSON.stringify(defaults));
-  return defaults;
+  try { localStorage.setItem("azSeg2", JSON.stringify(lista)); } catch(e) {}
+  return lista;
 }
 var seguimientos = cargarSeg();
 
@@ -935,7 +997,7 @@ function mostrarFormSeg() {
 
 function guardarSeg() {
   try {
-    localStorage.setItem("azSeg", JSON.stringify(seguimientos));
+    localStorage.setItem("azSeg2", JSON.stringify(seguimientos));
   } catch(e) {}
 }
 
@@ -973,7 +1035,7 @@ var TATARABUELOS = {
   "Rustica":     {ap:"Taco/Que Luna/Enlitrado II/Melinka/Rigor/Talavera/Borracho en Dgo./Endemonia", am:"Esperando/Guinda/Rotoso/Leyenda/Estribillo/Empenosa/Lienzo/China"},
   "Protesta":    {ap:"Arauco/Sorocha/Quillacon/Picardia/-/-/-/-", am:"Roto Choro/Maca/Eslabon/Chispa/-/-/-/-"},
   "Chinchilla":  {ap:"Huasamaco/Santa Barbara/Domino/Escupeta/-/-/-/-", am:"Taco/Percala/Rival/Burlesca/-/-/-/-"},
-  "Pironela":    {ap:"Arauco/Sorocha/Estribillo/Barbara/Putifar/Piropera/Requinto/Coqueta", am:"Putifar/Piropera/El Taita/Sinfonia/-/-/-/-"},
+  "Potranca Mono Mono":    {ap:"Arauco/Sorocha/Estribillo/Barbara/Putifar/Piropera/Requinto/Coqueta", am:"Putifar/Piropera/El Taita/Sinfonia/-/-/-/-"},
   "Potranca Cacique": {ap:"Estribillo/Alborada/Rico Raco/Camarera/Estribo/Reserva/Nidal/Enojadita", am:"Rotoso/Tranquera/Bellaco/Alqueria/Huasamaco/Santa Barbara/Domino/Escupeta"}
 };
 
@@ -1351,7 +1413,7 @@ var MONTORY = {
       "Padre de Ronaldo (padre de Protesta) y Firpo (padre de Avispado) en el criadero.",
       "Sus descendientes se destacan tanto en obra como en morfologia y exposiciones.",
       "Linea Arauco-Sorocha-Requinto: una de las mas elegantes y deportivas de la raza.",
-      "Presente en Protesta, Avispado y Pironela del criadero - tres ejemplares muy distintos.",
+      "Presente en Protesta, Avispado y Potranca Mono Mono del criadero - tres ejemplares muy distintos.",
       "Recomendacion: linea muy recomendada para potros deportivos y de gran tipo racial."
     ]
   },
@@ -1387,7 +1449,7 @@ var MONTORY = {
       "Segun Montory: padre de Llorona (Gran Campeona de la Raza Valdivia 2013, 1.38m alzada).",
       "Tambien padre de Gueltero (Campeon Potrillo SAGO 2010) e Imposible (muy buen vaquero).",
       "Chinchilla T.E. del criadero es su hija directa, heredando su alzada y morfologia.",
-      "La Potranca Cacique y Pironela tambien tienen a El Taita en su genealogia.",
+      "La Potranca Cacique y Potranca Mono Mono tambien tienen a El Taita en su genealogia.",
       "Linea Rotoso-El Taita: buena morfologia y tipo chileno definido.",
       "Recomendacion: linea de buena morfologia. Complementa bien con lineas de mayor calidad vaquera."
     ]
@@ -1469,11 +1531,11 @@ var MONTORY = {
     lineas: [
       "Familia Guante  Hijo de Estruendo-Pirateada  Criadero Agua de los Campos.",
       "Segun Montory: 3er Campeon de Chile 2025, uno de los mejores potros de la actualidad.",
-      "Padre de Cuento Loco en Pillastrina - primer hijo del criadero con sangre campeona.",
+      "Padre de Potrillo Chiloco en Pillastrina - primer hijo del criadero con sangre campeona.",
       "Linea con multiples generaciones de sangre Guante por via Estruendo-Esperando-Guinda.",
-      "Cuento Loco hereda una de las mejores combinaciones geneticas disponibles en Chile hoy.",
+      "Potrillo Chiloco hereda una de las mejores combinaciones geneticas disponibles en Chile hoy.",
       "Linea activa y de gran calidad deportiva actual - sangre fresca y de alto nivel.",
-      "Recomendacion: seguir Cuento Loco de cerca - tiene potencial deportivo significativo."
+      "Recomendacion: seguir Potrillo Chiloco de cerca - tiene potencial deportivo significativo."
     ]
   },
   "Estruendo": {
@@ -1484,7 +1546,7 @@ var MONTORY = {
       "Familia Guante  Linea Cuevana-Tordillo Trotador  Padre de Chiloco.",
       "Segun Montory: reproductor activo de la familia Guante con calidad deportiva.",
       "Padre de Chiloco (3er Campeon Chile 2025) - su linea produce caballos de alto nivel.",
-      "Presente en Tincada, Cuentista, Cuento Loco y Cuento Falso del criadero.",
+      "Presente en Tincada, Cuentista, Potrillo Chiloco y Potrillo Estancado del criadero.",
       "Su combinacion con lineas de Malulo y Esperando produce caballos de buen tipo.",
       "Linea activa y vigente - sus descendientes siguen compitiendo con exito.",
       "Recomendacion: linea positiva para calidad deportiva y tipo racial."
@@ -1511,7 +1573,7 @@ var MONTORY = {
       "Familia Guante — Hija de Esperando — Gran madre de la raza chilena.",
       "Segun Montory: yegua de gran importancia materna, aparece en multiples genealogias modernas.",
       "Junto con Esperando forma la pareja de reproductores mas influyente en la raza actual.",
-      "Presente en Tincada, Don Gustavo, Filamento, Rustica, Chiloco y Cuento Loco del criadero.",
+      "Presente en Tincada, Don Gustavo, Filamento, Rustica, Chiloco y Potrillo Chiloco del criadero.",
       "En Filamento aparece como tatarabuela por ambas lineas — linebreeding 3x3 junto con Esperando.",
       "Su presencia multiple en el criadero es normal y generalmente positiva.",
       "Hija de Esperando — hereda su calidad y vigor de la linea Cuevana del Tordillo Trotador.",
@@ -1840,11 +1902,11 @@ var INBREEDING_INDIVIDUAL = {
   ]},
   "Aletazo II":       {tipo:"OUTCROSS", comunes:[]},
   "Inquieto":         {tipo:"OUTCROSS", comunes:[]},
-  "Cuento Loco":      {tipo:"LINEBREEDING DIRIGIDO", comunes:[
+  "Potrillo Chiloco":      {tipo:"LINEBREEDING DIRIGIDO", comunes:[
     {nombre:"Malulo",nota:"3x3",calidad:true,desc:"bisabuelo paterno (via Chiloco) y bisabuelo materno (via Pillastrina)"}
   ]},
-  "Cuento Falso":     {tipo:"OUTCROSS", comunes:[]},
-  "Pironela":         {tipo:"OUTCROSS", comunes:[]},
+  "Potrillo Estancado":     {tipo:"OUTCROSS", comunes:[]},
+  "Potranca Mono Mono":         {tipo:"OUTCROSS", comunes:[]},
   "Potranca Cacique": {tipo:"OUTCROSS", comunes:[]}
 };
 
@@ -2301,7 +2363,7 @@ var CRUCES_MONTORY = {
     " Bueno segun Montory - evaluar",
     "Topeando-Pellejuda (Filamento) x Cuenta Cuentos-Pellejuda (Cuentista) - Esperando compartido.",
     "Filamento y Cuentista comparten Esperando en generaciones lejanas.",
-    "Importante: Pillastrina madre de Cuento Loco es hermana de Cuentista - Filamento comparte madre con Pillastrina.",
+    "Importante: Pillastrina madre de Potrillo Chiloco es hermana de Cuentista - Filamento comparte madre con Pillastrina.",
     "Si bien la consanguinidad no es critica, hay cierta superposicion por Pellejuda en Filamento.",
     "Vigilar que la cria no acumule demasiada sangre de la linea Cuenta Cuentos-Pellejuda.",
     "Recomendacion de Montory: aceptable con precaucion. Preferir Filamento con Trasnochada."
@@ -2423,13 +2485,13 @@ var CRUCES_MONTORY = {
     "Consanguinidad baja - la diversidad es suficiente para una buena cria.",
     "Recomendacion de Montory: buena cruza. El Taita x Bajativo produciria buen tipo morfologico."
   ]},
-  "Delito|Pironela": {cal:"MUY_BUENO", lineas:[
+  "Delito|Potranca Mono Mono": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
-    "Escorpion-Estribillo (Delito) x Requinto-El Taita (Pironela) - lineas distintas de Guante.",
+    "Escorpion-Estribillo (Delito) x Requinto-El Taita (Potranca Mono Mono) - lineas distintas de Guante.",
     "Delito trae linea Escorpion-Estribillo de gran calidad deportiva.",
-    "Pironela trae linea Requinto por padre y El Taita por abuelo materno - sangre variada.",
+    "Potranca Mono Mono trae linea Requinto por padre y El Taita por abuelo materno - sangre variada.",
     "Sin consanguinidad critica - dos ramas Guante distintas que se complementan muy bien.",
-    "Pironela aun es joven - esta cruza seria para cuando alcance edad reproductiva.",
+    "Potranca Mono Mono aun es joven - esta cruza seria para cuando alcance edad reproductiva.",
     "Recomendacion de Montory: muy buena combinacion - deportivo Escorpion x elegante Requinto."
   ]},
   "Delito|Potranca Cacique": {cal:"BUENO", lineas:[
@@ -2441,14 +2503,14 @@ var CRUCES_MONTORY = {
     "Potranca Cacique aun es joven - esta cruza seria para cuando alcance edad reproductiva.",
     "Recomendacion de Montory: buena cruza con potencial. Vigilar leve consanguinidad en Estribillo."
   ]},
-  "Avispado|Pironela": {cal:"PRECAUCION", lineas:[
+  "Avispado|Potranca Mono Mono": {cal:"PRECAUCION", lineas:[
     "Con precaucion segun Montory - Requinto compartido",
-    "Requinto-Firpo (Avispado) x Requinto-Peleco Mono Mono (Pironela) - Requinto compartido.",
-    "Ambos tienen Requinto directamente - Avispado como abuelo, Pironela como bisabuelo.",
+    "Requinto-Firpo (Avispado) x Requinto-Peleco Mono Mono (Potranca Mono Mono) - Requinto compartido.",
+    "Ambos tienen Requinto directamente - Avispado como abuelo, Potranca Mono Mono como bisabuelo.",
     "Ademas comparten Arauco y Sorocha en la linea Requinto - triple superposicion.",
     "Consanguinidad media - puede concentrar en exceso sangre Requinto en la cria.",
     "Montory advierte que la familia Guante ya tiene tendencia a defectos de aplomos.",
-    "Recomendacion: preferir Avispado con otras yeguas - Pironela tiene demasiado Requinto."
+    "Recomendacion: preferir Avispado con otras yeguas - Potranca Mono Mono tiene demasiado Requinto."
   ]},
   "Avispado|Potranca Cacique": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
@@ -2459,14 +2521,14 @@ var CRUCES_MONTORY = {
     "La combinacion Requinto x El Taita produciria un ejemplar de gran tipo y calidad.",
     "Recomendacion de Montory: muy buena cruza - lineas Guante distintas que se potencian."
   ]},
-  "Veneno|Pironela": {cal:"MUY_BUENO", lineas:[
+  "Veneno|Potranca Mono Mono": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
-    "Bajativo-Capuchino (Veneno) x Requinto-El Taita (Pironela) - sin comunes detectados.",
-    "Veneno trae linea Bajativo completamente distinta a la linea Requinto de Pironela.",
-    "Pironela tiene Requinto por padre y El Taita por abuelo materno - sangre elegante.",
+    "Bajativo-Capuchino (Veneno) x Requinto-El Taita (Potranca Mono Mono) - sin comunes detectados.",
+    "Veneno trae linea Bajativo completamente distinta a la linea Requinto de Potranca Mono Mono.",
+    "Potranca Mono Mono tiene Requinto por padre y El Taita por abuelo materno - sangre elegante.",
     "Sin consanguinidad - maxima diversidad genetica para esta cruza.",
     "La combinacion Las Callanas x Requinto-El Taita produciria gran variedad genetica.",
-    "Recomendacion de Montory: excelente cruza para Veneno - Pironela aporta nobleza Requinto."
+    "Recomendacion de Montory: excelente cruza para Veneno - Potranca Mono Mono aporta nobleza Requinto."
   ]},
   "Veneno|Potranca Cacique": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
@@ -2477,11 +2539,11 @@ var CRUCES_MONTORY = {
     "Esta combinacion juntaria sangre del sur con sangre de El Bramido - variedad optima.",
     "Recomendacion de Montory: muy buena cruza - maxima diversidad entre estas dos lineas."
   ]},
-  "Don Gustavo|Pironela": {cal:"MUY_BUENO", lineas:[
+  "Don Gustavo|Potranca Mono Mono": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
-    "Caballero-Malulo (Don Gustavo) x Requinto-El Taita (Pironela) - sin comunes detectados.",
+    "Caballero-Malulo (Don Gustavo) x Requinto-El Taita (Potranca Mono Mono) - sin comunes detectados.",
     "Don Gustavo trae linea Malulo de Las Callanas muy distinta a la linea Requinto.",
-    "Pironela aporta elegancia Requinto y morfologia El Taita - complemento ideal para Malulo.",
+    "Potranca Mono Mono aporta elegancia Requinto y morfologia El Taita - complemento ideal para Malulo.",
     "Sin consanguinidad - excelente diversidad genetica para la cria.",
     "La combinacion Malulo x Requinto es de las mas equilibradas posibles en la raza.",
     "Recomendacion de Montory: muy buena cruza - vaquero Malulo x elegante Requinto."
@@ -2493,15 +2555,15 @@ var CRUCES_MONTORY = {
     "Bellaco es padre de Malulo - hay consanguinidad leve entre estas lineas.",
     "Consanguinidad baja - la diversidad es suficiente para una buena cria.",
     "La linea Cacique-El Taita aporta morfologia diferente que complementa a Don Gustavo.",
-    "Recomendacion de Montory: buena cruza. Preferir Don Gustavo con Pironela o Trasnochada."
+    "Recomendacion de Montory: buena cruza. Preferir Don Gustavo con Potranca Mono Mono o Trasnochada."
   ]},
-  "Filamento|Pironela": {cal:"MUY_BUENO", lineas:[
+  "Filamento|Potranca Mono Mono": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
-    "Topeando-Canteado (Filamento) x Requinto-El Taita (Pironela) - sin comunes detectados.",
+    "Topeando-Canteado (Filamento) x Requinto-El Taita (Potranca Mono Mono) - sin comunes detectados.",
     "Filamento trae linea Topeando-Canteado con base Esperando-Guinda.",
-    "Pironela trae Requinto y El Taita - lineas completamente distintas a las de Filamento.",
+    "Potranca Mono Mono trae Requinto y El Taita - lineas completamente distintas a las de Filamento.",
     "Sin consanguinidad critica - buena diversidad para esta cruza.",
-    "Esta es una de las mejores opciones para Filamento dado que Pironela aporta sangre nueva.",
+    "Esta es una de las mejores opciones para Filamento dado que Potranca Mono Mono aporta sangre nueva.",
     "Recomendacion de Montory: muy buena cruza para Filamento - segunda mejor tras Trasnochada."
   ]},
   "Filamento|Potranca Cacique": {cal:"BUENO", lineas:[
@@ -2513,14 +2575,14 @@ var CRUCES_MONTORY = {
     "Potranca Cacique aporta morfologia El Taita que complementaria bien a Filamento.",
     "Recomendacion de Montory: buena cruza. El Taita x Topeando produciria buen tipo morfologico."
   ]},
-  "Aletazo II|Pironela": {cal:"MUY_BUENO", lineas:[
+  "Aletazo II|Potranca Mono Mono": {cal:"MUY_BUENO", lineas:[
     "Muy recomendado segun Montory",
-    "Bajativo-Malulo (Aletazo II) x Requinto-El Taita (Pironela) - sin comunes detectados.",
+    "Bajativo-Malulo (Aletazo II) x Requinto-El Taita (Potranca Mono Mono) - sin comunes detectados.",
     "Aletazo II trae linea Bajativo-Malulo de Las Callanas muy distinta a Requinto.",
-    "Pironela aporta elegancia Requinto descendiente de Guante I y morfologia El Taita.",
+    "Potranca Mono Mono aporta elegancia Requinto descendiente de Guante I y morfologia El Taita.",
     "Sin consanguinidad - maxima diversidad entre estas dos lineas Guante distintas.",
     "La combinacion Malulo x Requinto es de las mas equilibradas de la raza segun Montory.",
-    "Recomendacion de Montory: excelente cruza para Aletazo II - Pironela aporta la mejor sangre."
+    "Recomendacion de Montory: excelente cruza para Aletazo II - Potranca Mono Mono aporta la mejor sangre."
   ]},
   "Aletazo II|Potranca Cacique": {cal:"PRECAUCION", lineas:[
     "Con precaucion segun Montory - Bellaco compartido",
@@ -2529,7 +2591,7 @@ var CRUCES_MONTORY = {
     "Potranca Cacique tiene Bellaco por su madre Chinchilla T.E. - superposicion notable.",
     "Consanguinidad media en Bellaco - la acumulacion Malulo-Bellaco es preocupante aqui.",
     "Montory advierte que la acumulacion de esta linea puede acentuar defectos de aplomos.",
-    "Recomendacion: preferir Aletazo II con Pironela, Tincada o Trasnochada en cambio."
+    "Recomendacion: preferir Aletazo II con Potranca Mono Mono, Tincada o Trasnochada en cambio."
   ]}
 };
 function getMontorySimulador(potro, yegua) {
