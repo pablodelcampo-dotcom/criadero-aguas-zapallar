@@ -209,9 +209,8 @@ textarea{resize:vertical;min-height:80px;}
   <div class="nav-tabs">
     <button class="ntab on" onclick="navTo('panel',this)">Panel</button>
     <button class="ntab" onclick="navTo('caballos',this)">Caballos</button>
-    <button class="ntab" onclick="navTo('crias',this)">Crias y preneces</button>
+    <button class="ntab" onclick="navTo('crias',this)">Preñeces</button>
     <button class="ntab" onclick="navTo('cruces',this)">Simulador</button>
-    <button class="ntab" onclick="navTo('salud',this)">Salud</button>
     <button class="ntab" id="tab-ajustes" style="display:none" onclick="navTo('ajustes',this)">Ajustes</button>
   </div>
   <div class="content">
@@ -221,8 +220,7 @@ textarea{resize:vertical;min-height:80px;}
       <div class="stats-row">
         <div class="stat-box" onclick="navToFiltro('yegua')"><div class="stat-n">13</div><div class="stat-l">Yeguas</div></div>
         <div class="stat-box" onclick="navToFiltro('potro')"><div class="stat-n">5</div><div class="stat-l">Potros</div></div>
-        <div class="stat-box" onclick="navTo('crias',document.querySelector('.ntab[onclick*=crias]'))"><div class="stat-n">2</div><div class="stat-l">Crias</div></div>
-        <div class="stat-box" onclick="navToFiltro('potrillo')"><div class="stat-n">4</div><div class="stat-l">Potrillos</div></div>
+        <div class="stat-box" onclick="navToFiltro('potrillo')"><div class="stat-n">6</div><div class="stat-l">Potrillos</div></div>
         <div class="stat-box" onclick="navToFiltro('potranca')"><div class="stat-n">5</div><div class="stat-l">Potrancas</div></div>
         <div class="stat-box" onclick="navToPreniadas()"><div class="stat-n">12</div><div class="stat-l">Prenadas</div></div>
         <div class="stat-box" onclick="navToFiltro('caballo')"><div class="stat-n">5</div><div class="stat-l">Caballos</div></div>
@@ -231,7 +229,7 @@ textarea{resize:vertical;min-height:80px;}
         <div class="card-title">Potros - ranking comercial</div>
         <div class="sem-rank">
           <div class="sem-card top" onclick="showDetalle('delito','ranking-detalle')"><div class="sem-num">#1 Comercial</div><div class="sem-name">Delito</div><div class="sem-sub">N 341411 - 2023</div></div>
-          <div class="sem-card" onclick="showDetalle('avispado','ranking-detalle')"><div class="sem-num">#2</div><div class="sem-name">Avispado</div><div class="sem-sub">Casas del Parque - 2024</div></div>
+          <div class="sem-card" onclick="showDetalle('avispado','ranking-detalle')"><div class="sem-num">#2</div><div class="sem-name">Avispado</div><div class="sem-sub">N 332626 - 2024</div></div>
           <div class="sem-card" onclick="showDetalle('veneno','ranking-detalle')"><div class="sem-num">#3</div><div class="sem-name">Veneno</div><div class="sem-sub">N 264671 - 2015</div></div>
           <div class="sem-card" onclick="showDetalle('dongustavo','ranking-detalle')"><div class="sem-num">#4</div><div class="sem-name">Don Gustavo</div><div class="sem-sub">N 334579 - 2020</div></div>
           <div class="sem-card" onclick="showDetalle('filamento','ranking-detalle')"><div class="sem-num">#5</div><div class="sem-name">Filamento</div><div class="sem-sub">N 312625 - 2022</div></div>
@@ -248,7 +246,6 @@ textarea{resize:vertical;min-height:80px;}
         <button class="fbtn" onclick="filtrar('potro',this)">Potros</button>
         <button class="fbtn" onclick="filtrar('potrillo',this)">Potrillos</button>
         <button class="fbtn" onclick="filtrar('potranca',this)">Potrancas</button>
-        <button class="fbtn" onclick="filtrar('cria',this)">Crias</button>
         <button class="fbtn" onclick="filtrar('caballo',this)">Caballos</button>
       </div>
       <div class="hgrid" id="hgrid"></div>
@@ -257,25 +254,6 @@ textarea{resize:vertical;min-height:80px;}
 
     <!-- CRIAS Y PRENECES -->
     <div id="sec-crias" class="section">
-      <div class="card">
-        <div class="card-title">Crias nacidas en el criadero</div>
-        <div style="overflow-x:auto">
-        <table class="tbl">
-          <thead><tr><th>Nombre</th><th>Nacimiento</th><th>Padre</th><th>Madre</th><th>Sexo</th></tr></thead>
-          <tbody>
-            <tr onclick="showDetalle('potrancaarsenalera','cria-detalle')"><td><b>Potranca Arsenalera</b></td><td>14/11/2026</td><td>Sablazo</td><td>Arsenalera</td><td><span class="badge b-f">Potranca</span></td></tr>
-            <tr onclick="showDetalle('potrancachinchilla','cria-detalle')"><td><b>Potranca Chinchilla</b></td><td>29/11/2026</td><td>Icono</td><td>Chinchilla T.E.</td><td><span class="badge b-f">Potranca</span></td></tr>
-            <tr onclick="showDetalle('potrancapatatun','cria-detalle')"><td><b>Potranca Patatún</b></td><td>09/11/2026</td><td>Bajativo</td><td>Patatún</td><td><span class="badge b-f">Potranca</span></td></tr>
-            <tr onclick="showDetalle('potrillotincada','cria-detalle')"><td><b>Potrillo Tincada</b></td><td>03/10/2026</td><td>Juncal T.E.</td><td>Tincada</td><td><span class="badge b-m">Potrillo</span></td></tr>
-            <tr onclick="showDetalle('cuentoloco','cria-detalle')"><td><b>Potrillo Chiloco</b></td><td>12/11/2025</td><td>Chiloco <span class="badge b-camp">3er Camp. 2025</span></td><td>Pillastrina</td><td><span class="badge b-m">Potrillo</span></td></tr>
-            <tr onclick="showDetalle('cuentofalso','cria-detalle')"><td><b>Potrillo Estancado</b></td><td>28/12/2025</td><td>Estancado</td><td>Cuentista</td><td><span class="badge b-m">Potrillo</span></td></tr>
-            <tr onclick="showDetalle('pironela','cria-detalle')"><td><b>Potranca Mono Mono</b></td><td>02/10/2025</td><td>Peleco Mono Mono</td><td>Las Vertientes Pirinola</td><td><span class="badge b-f">Potranca</span></td></tr>
-            <tr onclick="showDetalle('potrancacacique','cria-detalle')"><td><b>Potranca Cacique</b></td><td>~Abril 2024</td><td>Cacique</td><td>Chinchilla T.E.</td><td><span class="badge b-f">Potranca</span></td></tr>
-          </tbody>
-        </table>
-        </div>
-        <div id="cria-detalle"></div>
-      </div>
       <div class="card" id="sec-prenadas">
         <div class="card-title">Yeguas prenadas</div>
         <div style="overflow-x:auto">
@@ -283,10 +261,10 @@ textarea{resize:vertical;min-height:80px;}
           <thead><tr><th>Yegua</th><th>Padre</th><th>N Padre</th><th>Cria proyectada</th></tr></thead>
           <tbody>
                       <tr onclick="showCriaProyectada('Agua Turbia','Bajativo','Capuchino','Desganada','Retoque/Que Chica','Puelche/Ociosa','Juvenal','Mordida T.E.','Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica','Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II','prenada-detalle')">
-              <td><b>Agua Turbia</b></td><td>Bajativo</td><td>-</td><td><span class="badge b-preg">Ver genealogia</span></td>
+              <td><b>Agua Turbia</b></td><td>Bajativo</td><td>145896</td><td><span class="badge b-preg">Ver genealogia</span></td>
             </tr>
                       <tr onclick="showCriaProyectada('Doña Cote','Equipaje','Plebiscito','Estrella','Chamanto/Mensajera','Estribillo/Odalisca','Remehue','Herejia','Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa','Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya','prenada-detalle')">
-              <td><b>Doña Cote</b></td><td>Equipaje</td><td>-</td><td><span class="badge b-preg">Ver genealogia</span></td>
+              <td><b>Doña Cote</b></td><td>Equipaje</td><td>189787</td><td><span class="badge b-preg">Ver genealogia</span></td>
             </tr>
                       <tr onclick="showCriaProyectada('La Música','Escaso','Plebiscito','Bailarina','Chamanto/Mensajera/Pehual/Querendona/Regalado/Nahuelbuta','Esquinazo/Cachada/Estribillo/Talavera II/Bellaco/Secarrona','Naquenveque','Reconquista','Acampao/Traicionera/Baqueano/Eva/Chubasco/Guapaza','Reservado/Cuchi-Cuchi/Estribillo/Vizcacha/Rival/Muneca','prenada-detalle')">
               <td><b>La Música</b></td><td>Escaso</td><td>215400</td><td><span class="badge b-preg">Ver genealogia</span></td>
@@ -324,10 +302,10 @@ textarea{resize:vertical;min-height:80px;}
         <div id="prenada-detalle"></div>
       </div>
       <div class="card">
-        <div class="card-title">Historial padres externos</div>
+        <div class="card-title">Historial potros externos</div>
         <div style="overflow-x:auto">
         <table class="tbl">
-          <thead><tr><th>Padre externo</th><th>N</th><th>Criadero</th><th>Yegua</th><th>Resultado</th></tr></thead>
+          <thead><tr><th>Potro externo</th><th>N</th><th>Criadero</th><th>Yegua</th><th>Resultado</th></tr></thead>
           <tbody>
             <tr onclick="showDetalle('chiloco','ext-detalle')"><td><b>Chiloco</b></td><td>227394</td><td>Agua de los Campos</td><td>Pillastrina</td><td><span class="badge b-cria">Potrillo Chiloco</span></td></tr>
             <tr onclick="showDetalle('estancado','ext-detalle')"><td><b>Estancado</b></td><td>283675</td><td>Casas del Colmito</td><td>Cuentista</td><td><span class="badge b-cria">Potrillo Estancado</span></td></tr>
@@ -352,7 +330,6 @@ textarea{resize:vertical;min-height:80px;}
             <label class="form-lbl">Potro</label>
             <select id="sel-padre">
               <option value="Delito|Fantastico|Justicia|Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita|Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia">Delito (#1)</option>
-              <option value="Avispado|Firpo|Pascuala|Requinto/Coqueta/Arauco/Sorocha/Escandalo/Que Luna|Carpincho/Replica/Plebiscito/Juliana/Rangoso/Directora">Avispado (#2)</option>
               <option value="Veneno|Bajativo|Rosquera|Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa|Pretal/Risquera/Esperando/Sauzala/Roto Choro/Ricura">Veneno (#3)</option>
               <option value="Don Gustavo|Caballero|Cachetada|Contulmo/Minga/Atento/Costurera/Taconeo/Maiga|Guindao/Palometa/Esperando/Guinda/Malulo/Gabarra">Don Gustavo (#4)</option>
               <option value="Filamento|Topeando|Pellejuda|Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla|Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda">Filamento (#5)</option>
@@ -370,8 +347,6 @@ textarea{resize:vertical;min-height:80px;}
               <option value="Rustica|Malambo|Rutera|Talento/Mordaza/Taco/Que Luna/Enlitrado II/Melinka|Canteado/Roteria/Esperando/Guinda/Rotoso/Leyenda">Rustica</option>
               <option value="Protesta|Ronaldo|Justiciera|Requinto/Raptora/Arauco/Sorocha/Quillacon/Picardia|Refran/Distinguida/Roto Choro/Maca/Eslabon/Chispa">Protesta</option>
               <option value="Chinchilla|El Taita|Chupilca|Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta|Bellaco/Alqueria/Taco/Percala/Rival/Burlesca">Chinchilla T.E.</option>
-              <option value="Potranca Mono Mono|Peleco Mono Mono|Las Vertientes Pirinola|Requinto/Estupenda/Arauco/Sorocha/Estribillo/Barbara|Piropero/Tormenta/El Taita/Sinfonia/Putifar/Piropera">Potranca Mono Mono</option>
-              <option value="Potranca Cacique|Cacique|Chinchilla|Espejo/Catalina/Estribillo/Alborada/Rico Raco/Camarera|El Taita/Chupilca/Rotoso/Tranquera/Bellaco/Alqueria">Potranca Cacique</option>
               <option value="Patatún|Acero|Distorcion|Escorpion/Ociosa/Estribillo/Lista/Nipan/Clementina|Lamentado/Butaca/Papayero/Esperanza/Despunte/Ingenua">Patatún</option>
               <option value="Agua Turbia|Juvenal|Mordida T.E.|Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica|Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II">Agua Turbia</option>
               <option value="Doña Cote|Remehue|Herejia|Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa|Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya">Doña Cote</option>
@@ -385,59 +360,6 @@ textarea{resize:vertical;min-height:80px;}
           <div class="sim-title" id="sim-titulo"></div>
           <div id="sim-arbol"></div>
           <div id="sim-consang" class="warn-consang" style="display:none"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SALUD -->
-    <div id="sec-salud" class="section">
-      <div class="sal-tabs">
-        <button class="stab on" onclick="stab('desp',this)">Desparasitaciones</button>
-        <button class="stab" onclick="stab('vac',this)">Vacunas</button>
-        <button class="stab" onclick="stab('les',this)">Lesiones</button>
-        <button class="stab" onclick="stab('reg',this)">Registrar</button>
-      </div>
-      <div id="stable-desp" class="stable on">
-        <div class="card">
-          <div class="card-title">Control de desparasitaciones</div>
-          <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Caballo</th><th>Ultima</th><th>Proxima</th><th>Estado</th></tr></thead><tbody id="desp-tbody"></tbody></table></div>
-        </div>
-      </div>
-      <div id="stable-vac" class="stable">
-        <div class="card"><div class="card-title">Vacunas</div><div style="font-size:12px;color:var(--text-3);padding:10px 0">Sin registros. Usa Registrar para agregar.</div></div>
-      </div>
-      <div id="stable-les" class="stable">
-        <div class="card"><div class="card-title">Lesiones activas</div><div style="font-size:12px;color:var(--text-3);padding:10px 0">Sin lesiones activas.</div></div>
-      </div>
-      <div id="stable-reg" class="stable">
-        <div class="card">
-          <div class="card-title">Registrar evento de salud</div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-lbl">Caballo</label>
-              <select id="reg-cab">
-                <option>Tincada</option><option>Trasnochada</option><option>Cuentista</option><option>Pillastrina</option>
-                <option>Represa</option><option>Rustica</option><option>Protesta</option><option>Chinchilla T.E.</option>
-            <option>Patatún</option><option>Agua Turbia</option><option>La Música</option><option>Doña Cote</option><option>Arsenalera</option>
-                <option>Delito</option><option>Avispado</option><option>Veneno</option><option>Don Gustavo</option>
-                <option>Filamento</option><option>Lapidario</option><option>Inquieto</option><option>Aletazo II</option><option>Bataclán</option><option>Altanero</option><option>Buen Socio</option><option>Fanfarrón</option><option>Potrillo Tay Mal</option><option>Potrillo Tincada</option>
-                <option>Potrillo Chiloco</option><option>Potrillo Estancado</option><option>Potranca Mono Mono</option><option>Potranca Cacique</option><option>Potranca Patatún</option><option>Potranca Chinchilla</option><option>Potranca Arsenalera</option>
-              </select>
-            </div>
-            <div class="form-group"><label class="form-lbl">Tipo</label>
-              <select><option>Desparasitacion</option><option>Vacuna</option><option>Lesion</option><option>Tratamiento</option><option>Control veterinario</option></select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-lbl">Fecha</label><input type="date" value="2026-04-11"></div>
-            <div class="form-group"><label class="form-lbl">Responsable</label><input type="text" placeholder="Veterinario o trabajador"></div>
-          </div>
-          <div class="form-group"><label class="form-lbl">Detalle / producto / dosis</label><textarea placeholder="Procedimiento, medicamento, dosis..."></textarea></div>
-          <div class="form-row">
-            <div class="form-group"><label class="form-lbl">Proximo control</label><input type="date"></div>
-            <div class="form-group"><label class="form-lbl">Gravedad</label><select><option>-</option><option>Leve</option><option>Moderada</option><option>Grave</option></select></div>
-          </div>
-          <button class="btn-primary" onclick="guardarEvento()">Guardar registro</button>
-          <div id="reg-ok" style="display:none;font-size:12px;color:var(--verde);font-weight:500;margin-top:6px">Registro guardado correctamente.</div>
         </div>
       </div>
     </div>
@@ -519,27 +441,27 @@ var CABALLOS = [
   {id:"rustica",nombre:"Rustica",n:"295365",criadero:"Agua de los Campos",fn:"19/10/2020",sexo:"f",padre:"Malambo",madre:"Rutera",ap:"Talento/Mordaza/Taco/Que Luna/Enlitrado II/Melinka",am:"Canteado/Roteria/Esperando/Guinda/Rotoso/Leyenda",rol:"yegua",extra:"preg"},
   {id:"protesta",nombre:"Protesta",n:"285773",criadero:"Las Terrazas",fn:"2019",sexo:"f",padre:"Ronaldo",madre:"Justiciera",ap:"Requinto/Raptora/Arauco/Sorocha/Quillacon/Picardia",am:"Refran/Distinguida/Roto Choro/Maca/Eslabon/Chispa",rol:"yegua",extra:"preg"},
   {id:"chinchilla",nombre:"Chinchilla T.E.",n:"213944",criadero:"Santa Elba",fn:"2010",sexo:"f",padre:"El Taita",madre:"Chupilca",ap:"Rotoso/Tranquera/Huasamaco/Santa Barbara/Domino/Escupeta",am:"Bellaco/Alqueria/Taco/Percala/Rival/Burlesca",rol:"yegua",extra:"preg"},
-  {id:"patatun",nombre:"Patatún",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Acero",madre:"Distorcion",ap:"Escorpion/Ociosa/Estribillo/Lista/Nipan/Clementina",am:"Lamentado/Butaca/Papayero/Esperanza/Despunte/Ingenua",rol:"yegua",extra:"preg"},
-  {id:"aguaturbia",nombre:"Agua Turbia",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Juvenal",madre:"Mordida T.E.",ap:"Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica",am:"Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II",rol:"yegua",extra:"preg"},
+  {id:"patatun",nombre:"Patatún",n:"231191",criadero:"Las Callanas",fn:"2011",sexo:"f",padre:"Acero",madre:"Distorcion",ap:"Escorpion/Ociosa/Estribillo/Lista/Nipan/Clementina",am:"Lamentado/Butaca/Papayero/Esperanza/Despunte/Ingenua",rol:"yegua",extra:"preg"},
+  {id:"aguaturbia",nombre:"Agua Turbia",n:"293179",criadero:"Las Callanas",fn:"2016",sexo:"f",padre:"Juvenal",madre:"Mordida T.E.",ap:"Rotoso/Esta Chica/Huasamaco/Santa Barbara/Estribillo II/Que Chica",am:"Acero/Guadalupe/Escorpion/Ociosa/Emeterio/Gualeta II",rol:"yegua",extra:"preg"},
   {id:"lamusica",nombre:"La Música",n:"202394",criadero:"Santo Tomas",fn:"10/12/2007",sexo:"f",padre:"Naquenveque",madre:"Reconquista",ap:"Acampao/Traicionera/Baqueano/Eva/Chubasco/Guapaza",am:"Reservado/Cuchi-Cuchi/Estribillo/Vizcacha/Rival/Muneca",rol:"yegua",extra:"preg"},
-  {id:"donacote",nombre:"Doña Cote",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Remehue",madre:"Herejia",ap:"Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa",am:"Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya",rol:"yegua",extra:"preg"},
-  {id:"arsenalera",nombre:"Arsenalera",n:"-",criadero:"-",fn:"-",sexo:"f",padre:"Augurio",madre:"Tarantula",ap:"Satanas/Esperada/Bellaco/Amargura/Estribillo/Cachita",am:"Talento/Catarata/Taco/Que Luna/El Cato/Guaraca",rol:"yegua",extra:"preg"},
-  {id:"delito",nombre:"Delito",n:"341411",criadero:"-",fn:"11/11/2023",sexo:"m",padre:"Fantastico",madre:"Justicia",ap:"Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita",am:"Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia",rol:"potro",rango:1,extra:""},
-  {id:"avispado",nombre:"Avispado",n:"En tramite",criadero:"Casas del Parque",fn:"03/11/2024",sexo:"m",padre:"Firpo",madre:"Pascuala",ap:"Requinto/Coqueta/Arauco/Sorocha/Escandalo/Que Luna",am:"Carpincho/Replica/Plebiscito/Juliana/Rangoso/Directora",rol:"potrillo",rango:2,extra:""},
+  {id:"donacote",nombre:"Doña Cote",n:"196479",criadero:"La Josefa",fn:"2006",sexo:"f",padre:"Remehue",madre:"Herejia",ap:"Amanecido/Pegualera/Faustino/Batalla/Pial/Felpa",am:"Navegao/Tacna/Pajal/Enmendada/Taco/Cangaya",rol:"yegua",extra:"preg"},
+  {id:"arsenalera",nombre:"Arsenalera",n:"236839",criadero:"Santa Anita de Curimao",fn:"12/10/2012",sexo:"f",padre:"Augurio",madre:"Tarantula",ap:"Satanas/Esperada/Bellaco/Amargura/Estribillo/Cachita",am:"Talento/Catarata/Taco/Que Luna/El Cato/Guaraca",rol:"yegua",extra:"preg"},
+  {id:"delito",nombre:"Delito",n:"341411",criadero:"Santa Isabel",fn:"11/11/2023",sexo:"m",padre:"Fantastico",madre:"Justicia",ap:"Escorpion/Cachita/Estribillo/Lista/Nipan/Naranjerita",am:"Escandalo/Revista/Estribillo/Ociosa/Retoque/Iberia",rol:"potro",rango:1,extra:""},
+  {id:"avispado",nombre:"Avispado",n:"332626",criadero:"Casas del Parque",fn:"03/11/2024",sexo:"m",padre:"Firpo",madre:"Pascuala",ap:"Requinto/Coqueta/Arauco/Sorocha/Escandalo/Que Luna",am:"Carpincho/Replica/Plebiscito/Juliana/Rangoso/Directora",rol:"potrillo",rango:2,extra:""},
   {id:"veneno",nombre:"Veneno",n:"264671",criadero:"Las Callanas",fn:"11/09/2015",sexo:"m",padre:"Bajativo",madre:"Rosquera",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Pretal/Risquera/Esperando/Sauzala/Roto Choro/Ricura",rol:"potro",rango:3,extra:""},
   {id:"dongustavo",nombre:"Don Gustavo",n:"334579",criadero:"Las Callanas",fn:"18/08/2020",sexo:"m",padre:"Caballero",madre:"Cachetada",ap:"Contulmo/Minga/Atento/Costurera/Taconeo/Maiga",am:"Guindao/Palometa/Esperando/Guinda/Malulo/Gabarra",rol:"potro",rango:4,extra:""},
   {id:"filamento",nombre:"Filamento",n:"312625",criadero:"Agua de los Campos",fn:"26/12/2022",sexo:"m",padre:"Topeando",madre:"Pellejuda",ap:"Canteado/Topeadura/Esperando/Guinda/Peine/Barquilla",am:"Chamullo/Negrita/Taco/Remolienda/Esperando/Guinda",rol:"potro",rango:5,extra:""},
-  {id:"lapidario",nombre:"Lapidario",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Romancero",madre:"Abanderada",ap:"Regalon/Romantica/Remehue/Rezongona/Renegado/Es Rosa",am:"Acertijo/Presumida/Canteado/Na Juana/Campero/Estrambotica",rol:"potro",extra:""},
+  {id:"lapidario",nombre:"Lapidario",n:"323358",criadero:"Rinconada del Monte",fn:"12/10/2023",sexo:"m",padre:"Romancero",madre:"Abanderada",ap:"Regalon/Romantica/Remehue/Rezongona/Renegado/Es Rosa",am:"Acertijo/Presumida/Canteado/Na Juana/Campero/Estrambotica",rol:"potro",extra:""},
   {id:"inquieto",nombre:"Inquieto",n:"241280",criadero:"Los Gomeros",fn:"10/11/2013",sexo:"m",padre:"Curioso",madre:"Gotita",ap:"Fogoso/Puntilla/Rio Negro/Barricada/Escandalo/Deidamia",am:"Capuchino/La Secretada/Retoque/Que Chica/Chamanto/Endemonia",rol:"norep",extra:""},
   {id:"aletazo",nombre:"Aletazo II",n:"293176",criadero:"Las Callanas",fn:"2016",sexo:"m",padre:"Bajativo",madre:"Cortita",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Malulo/Cucha Linda/Bellaco/Na Juana/Canteado/Dona Cucha",rol:"norep",extra:""},
-  {id:"bataclan",nombre:"Bataclán",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Operao",madre:"Osornina",ap:"Custodio/Espiguera/Escrupuloso/Camarera/Despunte/Espiga",am:"Lamento/Cantinita/Lamentado/Manoni/Oficial/Tomaita",rol:"norep",extra:""},
-  {id:"altanero",nombre:"Altanero",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Malulo",madre:"Candelilla",ap:"Bellaco/Na Juana/Taco/Percala/Imperio/Norta",am:"Albertio/Cantinera/Esperando/Guinda/Cantinero/Tramposa",rol:"norep",extra:""},
-  {id:"buensocio",nombre:"Buen Socio",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Maquena Estruendo",madre:"Dona Cucha",ap:"Esperando/Guinda/Estribillo/Empenosa/Choclo/Hechicera",am:"Lamentado/Promocion/Papayero/Esperanza/Huinca/Ausencia",rol:"norep",extra:""},
-  {id:"fanfarron",nombre:"Fanfarrón",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Fantoche",madre:"Protesta",ap:"Camarero/Sonadora/Custodio/Simpatia/Clandestino/Encantadora",am:"Ronaldo/Justiciera/Requinto/Raptora/Refran/Distinguida",rol:"potrillo",extra:""},
-  {id:"potrillotaymal",nombre:"Potrillo Tay Mal",n:"-",criadero:"-",fn:"-",sexo:"m",padre:"Tay Mal",madre:"Vieja Acampa",ap:"Talento/Borra II/Taco/Que Luna/Esquinazo/Borra",am:"Campero/Llovizna/Esquinazo/Carioca/Embustero/Lluvia",rol:"potrillo",extra:""},
+  {id:"bataclan",nombre:"Bataclán",n:"264437",criadero:"Casa Los Peumos",fn:"2015",sexo:"m",padre:"Operao",madre:"Osornina",ap:"Custodio/Espiguera/Escrupuloso/Camarera/Despunte/Espiga",am:"Lamento/Cantinita/Lamentado/Manoni/Oficial/Tomaita",rol:"norep",extra:""},
+  {id:"altanero",nombre:"Altanero",n:"234345",criadero:"Rincón de San Lorenzo",fn:"02/10/2012",sexo:"m",padre:"Malulo",madre:"Candelilla",ap:"Bellaco/Na Juana/Taco/Percala/Imperio/Norta",am:"Albertio/Cantinera/Esperando/Guinda/Cantinero/Tramposa",rol:"norep",extra:""},
+  {id:"buensocio",nombre:"Buen Socio",n:"242409",criadero:"Agua de los Campos",fn:"2013",sexo:"m",padre:"Maquena Estruendo",madre:"Dona Cucha",ap:"Esperando/Guinda/Estribillo/Empenosa/Choclo/Hechicera",am:"Lamentado/Promocion/Papayero/Esperanza/Huinca/Ausencia",rol:"norep",extra:""},
+  {id:"fanfarron",nombre:"Fanfarrón",n:"332747",criadero:"Las Terrazas de San Isidro",fn:"29/10/2024",sexo:"m",padre:"Fantoche",madre:"Protesta",ap:"Camarero/Sonadora/Custodio/Simpatia/Clandestino/Encantadora",am:"Ronaldo/Justiciera/Requinto/Raptora/Refran/Distinguida",rol:"potrillo",extra:""},
+  {id:"potrillotaymal",nombre:"Potrillo Tay Mal",n:"-",criadero:"Aguas de Zapallar",fn:"Julio 2025",sexo:"m",padre:"Tay Mal",madre:"Vieja Acampa",ap:"Talento/Borra II/Taco/Que Luna/Esquinazo/Borra",am:"Campero/Llovizna/Esquinazo/Carioca/Embustero/Lluvia",rol:"potrillo",extra:""},
   {id:"potrillotincada",nombre:"Potrillo Tincada",n:"-",criadero:"Aguas de Zapallar",fn:"03/10/2026",sexo:"m",padre:"Juncal T.E.",madre:"Tincada",ap:"Talento/Desatada/Taco/Que Luna/Escandalo/Diablura",am:"Regalon/Tentaita/Remehue/Rezongona/Maquena Estruendo/Tentacion",rol:"potrillo",extra:""},
-  {id:"cuentoloco",nombre:"Potrillo Chiloco",n:"-",criadero:"Aguas de Zapallar",fn:"12/11/2025",sexo:"m",padre:"Chiloco",madre:"Pillastrina",ap:"Estruendo/Pirateada/Esperando/Guinda/Malulo/Marinera",am:"Cuenta Cuentos/Pellejuda/Malulo/Ladera/Chamullo/Negrita",rol:"cria",extra:""},
-  {id:"cuentofalso",nombre:"Potrillo Estancado",n:"-",criadero:"Aguas de Zapallar",fn:"28/12/2025",sexo:"m",padre:"Estancado",madre:"Cuentista",ap:"Estafado/Tanda/Estandarte/Totora/Tandeo/Revestida",am:"Cuenta Cuentos/Concubina/Malulo/Ladera/Estruendo/Milpa",rol:"cria",extra:""},
+  {id:"cuentoloco",nombre:"Potrillo Chiloco",n:"-",criadero:"Aguas de Zapallar",fn:"12/11/2025",sexo:"m",padre:"Chiloco",madre:"Pillastrina",ap:"Estruendo/Pirateada/Esperando/Guinda/Malulo/Marinera",am:"Cuenta Cuentos/Pellejuda/Malulo/Ladera/Chamullo/Negrita",rol:"potrillo",extra:""},
+  {id:"cuentofalso",nombre:"Potrillo Estancado",n:"-",criadero:"Aguas de Zapallar",fn:"28/12/2025",sexo:"m",padre:"Estancado",madre:"Cuentista",ap:"Estafado/Tanda/Estandarte/Totora/Tandeo/Revestida",am:"Cuenta Cuentos/Concubina/Malulo/Ladera/Estruendo/Milpa",rol:"potrillo",extra:""},
   {id:"pironela",nombre:"Potranca Mono Mono",n:"-",criadero:"Aguas de Zapallar",fn:"02/10/2025",sexo:"f",padre:"Peleco Mono Mono",madre:"Las Vertientes Pirinola",ap:"Requinto/Estupenda/Arauco/Sorocha/Estribillo/Barbara",am:"Piropero/Tormenta/Putifar/Piropera/El Taita/Sinfonia",rol:"potranca",extra:""},
   {id:"potrancacacique",nombre:"Potranca Cacique",n:"-",criadero:"Aguas de Zapallar",fn:"~Abril 2024",sexo:"f",padre:"Cacique",madre:"Chinchilla T.E.",ap:"Espejo/Catalina/Estribillo/Alborada/Rico Raco/Camarera",am:"El Taita/Chupilca/Rotoso/Tranquera/Bellaco/Alqueria",rol:"potranca",extra:""},
   {id:"potrancapatatun",nombre:"Potranca Patatún",n:"-",criadero:"Aguas de Zapallar",fn:"09/11/2026",sexo:"f",padre:"Bajativo",madre:"Patatún",ap:"Capuchino/Desganada/Retoque/Que Chica/Puelche/Ociosa",am:"Acero/Distorcion/Escorpion/Ociosa/Lamentado/Butaca",rol:"potranca",extra:""},
@@ -847,7 +769,7 @@ function badgesHtml(c) {
   if (c.rol === "cria") b += '<span class="badge b-cria">Cria criadero</span>';
   if (c.rol === "potrillo") b += '<span class="badge b-cria">Potrillo</span>';
   if (c.rol === "potranca") b += '<span class="badge b-cria">Potranca</span>';
-  if (c.rol === "externo") b += '<span class="badge b-ext">Padre externo</span>';
+  if (c.rol === "externo") b += '<span class="badge b-ext">Potro externo</span>';
   if (c.extra === "cast") b += '<span class="badge b-cast">Castrado</span>';
   if (c.rol === "norep" && !c.extra) b += '<span class="badge b-norep">Caballo</span>';
   return b;
